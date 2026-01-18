@@ -1,0 +1,274 @@
+/* ======================================================
+   DESIGN TOKENS & THEMES
+====================================================== */
+
+:root {
+  --bg: #020617;
+  --bg-alt: #0f172a;
+  --card: #111827;
+  --accent: #4f46e5;
+  --accent-soft: rgba(79, 70, 229, 0.15);
+  --text: #f9fafb;
+  --muted: #9ca3af;
+  --border: #374151;
+  --danger: #dc2626;
+  --success: #16a34a;
+}
+
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --bg-alt: #ffffff;
+  --card: #ffffff;
+  --accent: #4f46e5;
+  --accent-soft: rgba(79, 70, 229, 0.12);
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e5e7eb;
+}
+
+/* ======================================================
+   BASE RESET
+====================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark light;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(
+    circle at top left,
+    var(--bg-alt) 0%,
+    var(--bg) 55%,
+    var(--bg) 100%
+  );
+  color: var(--text);
+  line-height: 1.45;
+}
+
+/* ======================================================
+   HEADER
+====================================================== */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  background: linear-gradient(to right, var(--bg-alt), var(--card));
+  border-bottom: 1px solid var(--border);
+}
+
+.app-header h1 {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.theme-toggle {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 10px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* ======================================================
+   LAYOUT
+====================================================== */
+
+main {
+  max-width: 1200px;
+  margin: 24px auto 40px;
+  padding: 0 16px;
+}
+
+.top-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ======================================================
+   PANELS & CARDS
+====================================================== */
+
+.panel,
+summary-card {
+  background: linear-gradient(135deg, var(--bg-alt), var(--bg));
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.panel::before,
+summary-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top right,
+    var(--accent-soft),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* ======================================================
+   SUMMARY CARDS
+====================================================== */
+
+.summary-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.summary-value {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 8px 0 2px;
+}
+
+.summary-sub {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ======================================================
+   FORMS
+====================================================== */
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+input,
+select {
+  background: #020617;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  color: var(--text);
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.6);
+}
+
+/* ======================================================
+   BUTTONS
+====================================================== */
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent);
+  color: white;
+  transition: transform 0.08s, box-shadow 0.12s;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 30px rgba(79, 70, 229, 0.35);
+}
+
+button[data-i] {
+  background: transparent;
+  color: var(--muted);
+}
+
+button[data-i]:hover {
+  color: var(--danger);
+}
+
+/* ======================================================
+   INTAKE LIST
+====================================================== */
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 8px;
+  font-size: 0.8rem;
+  border-radius: 8px;
+}
+
+li:nth-child(odd) {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+/* ======================================================
+   FOOTER
+====================================================== */
+
+.app-footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Daily Get Right Dashboard</title>
+  <meta name="description" content="Personal nutrition, energy, and intake tracking dashboard" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#4f46e5" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div>
+      <h1>Daily Get Right</h1>
+      <p class="subtitle">
+        Personal nutrition, energy, and intake tracking
+      </p>
+    </div>
+
+    <button
+      id="theme-toggle"
+      class="theme-toggle"
+      aria-label="Toggle dark / light mode"
+      title="Toggle theme"
+    >
+      🌗
+    </button>
+  </header>
+
+  <!-- Main content -->
+  <main id="main-content">
+    <!-- Top summary cards -->
+    <section class="top-summary" aria-label="Daily summary">
+      <summary-card id="summary-energy"></summary-card>
+      <summary-card id="summary-macros"></summary-card>
+      <summary-card id="summary-intake"></summary-card>
+    </section>
+
+    <!-- Main grid -->
+    <section class="grid">
+      <calculators-panel></calculators-panel>
+      <intake-panel></intake-panel>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    © 2026 Get Right · Manual nutrition toolkit
+  </footer>
+
+  <!-- App bootstrap -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
